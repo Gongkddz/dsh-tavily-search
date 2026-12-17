@@ -5,9 +5,11 @@
 > 这是 [DSH Free Search](https://github.com/DDDMUC/dsh-free-search) 的个人化分支（derivative / fork）。能力思路来自上游和作者之前的 Fork 工作；本仓库是**独立仓库**，不再跟随上游同步，也不把这里的改动合回上游。原上游作者的署名与 MIT 许可完整保留，详见 [NOTICE](NOTICE)。
 
 <p>
-  <img src="docs/screenshots/mobile-top.png" width="300" alt="手机端 · 额度与 Key 管理">
-  &nbsp;&nbsp;
-  <img src="docs/screenshots/mobile-settings.png" width="300" alt="手机端 · 设置卡片">
+  <img src="docs/screenshots/mobile-update.png" width="270" alt="手机端 · 检查更新与下载">
+  &nbsp;
+  <img src="docs/screenshots/mobile-keys.png" width="270" alt="手机端 · Key 管理">
+  &nbsp;
+  <img src="docs/screenshots/mobile-settings.png" width="270" alt="手机端 · 设置卡片">
 </p>
 
 > 截图使用合成演示数据（假 Key 末四位与假额度），不含任何真实账户信息。
@@ -79,6 +81,16 @@
 - 同账号的多把 Key 共享一份额度，简单相加会重复计算；不同账号可直接相加——页面里写明了这一点。
 - 服务端限流与缓存：成功快照 6 小时自动过期；手动刷新至少间隔 5 分钟；错误按类型退避；页面打开只读缓存/到期项，**没有后台轮询**。
 
+### 检查更新与版本管理
+
+- 设置页顶部新增「版本与更新」卡片：打开时自动检查 [GitHub 最新 Release](https://github.com/Gongkddz/dsh-tavily-search/releases/latest)，也可以手动「检查更新」。卡片显示当前版本、最新版本、发布日期与完整更新说明。
+- 发现新版本后点「下载并安装」：把 `dsh-tavily-search-<version>.tgz` 下载到 `~/.dsh/tavily-search-updates/<version>/`，核对 GitHub API 提供的 sha256 摘要；然后把 `package.json` / `pnpm-lock.yaml` / `cordis.patch.yml` 备份到 `~/.dsh/tavily-search-updates/backups/`，并调用当前 profile 的 pnpm 安装（优先 Release 地址，失败时自动改用已校验的本地包；带 `--config.minimum-release-age=0 --ignore-scripts`）。
+- 安装成功后提示重启 DSH / DSH Go；重启前卡片与原生面板显示“已安装，重启后生效”，不会重复安装。当前进程仍运行旧代码，重启后才切到新版本。
+- DSH Go 原生面板底部同样有「检查更新」「下载并安装」和更新说明摘要。
+- 更新源固定为本仓库的 GitHub Releases，不会从同名 npm 包或其他仓库拉取；检查结果在宿主内缓存 5 分钟。
+- 需要当前 DSH 进程能访问 GitHub API 与 Release 资产（会走「高级设置」里的代理）；需要可用的 pnpm（DSH 受管运行时或 PATH 上）。无法确定当前 profile、pnpm 不可用或 Release 资产缺少 sha256 摘要时会给出原因；已下载并校验的包会留在缓存目录，便于手动安装。
+- 小提示：更新检查本身不消耗 Tavily credits；只有真正安装后才改变插件版本。首次安装 v1.0.1 之后，后续版本就可以直接在界面里升级。
+
 ## 安装
 
 ### 桌面版 DSH
@@ -86,7 +98,7 @@
 从 [Releases](https://github.com/Gongkddz/dsh-tavily-search/releases) 下载 `dsh-tavily-search-<version>.tgz`，然后：
 
 ```bash
-dsh plugin --profile desktop add /absolute/path/to/dsh-tavily-search-1.0.0.tgz
+dsh plugin --profile desktop add /absolute/path/to/dsh-tavily-search-1.0.1.tgz
 # 也可以在插件管理里安装本地包 / 启用 dsh-tavily-search
 ```
 
@@ -95,7 +107,7 @@ dsh plugin --profile desktop add /absolute/path/to/dsh-tavily-search-1.0.0.tgz
 也可以尝试 GitHub 简写（需 DSH 支持）：
 
 ```bash
-dsh plugin --profile desktop add github:Gongkddz/dsh-tavily-search#v1.0.0
+dsh plugin --profile desktop add github:Gongkddz/dsh-tavily-search#v1.0.1
 ```
 
 ### DSH Go（手机本机引擎 / SSH 主机）
@@ -105,9 +117,9 @@ DSH Go 是同一套 DSH 引擎的手机客户端，插件与 DSH 网页版通用
 1. 在手机上打开 DSH Go 的终端（本机引擎）或连到电脑的 SSH；确认当前使用的 profile（DSH Go 本机通常用 `web`，桌面是 `desktop`）。
 2. 安装本插件（以下任选其一）：
    ```bash
-   dsh plugin --profile web add https://github.com/Gongkddz/dsh-tavily-search/releases/download/v1.0.0/dsh-tavily-search-1.0.0.tgz
+   dsh plugin --profile web add https://github.com/Gongkddz/dsh-tavily-search/releases/download/v1.0.1/dsh-tavily-search-1.0.1.tgz
    # 或已把包放到手机/主机某个目录时：
-   dsh plugin --profile web add /path/to/dsh-tavily-search-1.0.0.tgz
+   dsh plugin --profile web add /path/to/dsh-tavily-search-1.0.1.tgz
    ```
 3. 在 DSH Go 的插件页启用 `dsh-tavily-search`（或确认 profile 的 `dsh.profile.bundles` 含此包名），重启本机引擎/刷新连接。
 4. 打开方式：
@@ -179,11 +191,12 @@ node tools/check-syntax.mjs      # 所有 lib/*.js 语法检查
 node tools/check-native-view.mjs # DSH Go manifest + 原生视图/数据结构；有 plugin-kit 时自动调用官方校验
 ```
 
-按仓库发布偏好，测试脚本与真实冒烟脚本只保留在本地，不进入公开仓库。本次发布前已在本地跑过 29 项离线测试，覆盖：
+按仓库发布偏好，测试脚本与真实冒烟脚本只保留在本地，不进入公开仓库。本次发布前已在本地跑过 42 项离线测试，覆盖：
 
 - 核心：端点规范化、Key 校验/增删/去重、432 额度冷却与轮换、只读 `/usage`、Basic→Advanced 结果数、Tavily Extract 优先与本地兜底、SSRF 拒绝、Research 开关。
 - 假 DSH 宿主集成：provider/工具/桥接路由/原生面板注册、默认 provider 接管与不抢占显式选择、桥接鉴权与 Key 不泄漏、原生面板添加/删除 Key。
 - UI 渲染：网页设置页添加 Key、二次确认删除、切换深度搜索并保存、刷新额度、空状态与环境变量只读。
+- 更新模块：版本比较（含预发布）、GitHub Release 解析与错误分类、资产来源/文件名/sha256 校验、下载缓存、profile 探测、pnpm 调用、安装备份与版本回读、更新卡片检查/安装/重启提示。
 - 真实冒烟（消耗少量 credits）：3 把 Key 及其额度正确读取、搜索 3 条结果（第 1 把耗尽自动换到第 2 把成功）、Tavily Extract 抓取与本地直连兜底。
 - 真机验证记录：
   - DSH NEXT 0.3.0-rc.3 / Windows：新建隔离 profile `tavily-test` 安装 tarball，启动真实 DSH web，`web.searchProvider` / `web.fetchProvider` 被写为 `tavily`；设置页在 1256×808 与 390px 设备模拟下渲染正常；DSH Go plugin-kit 校验原生 manifest、面板与状态条可显示，仅有配色自动校正提示。

@@ -1,6 +1,6 @@
 {
   "name": "dsh-tavily-search",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Tavily-only search and web fetch for DeepSeek Harness (DSH / DSH Go): takes over web_search and web_fetch, adds Tavily extract / crawl / map / research tools, multi-key rotation with quota-aware cooldown, per-key and total credit cards, and a mobile-first settings UI with a native DSH Go panel.",
   "type": "module",
   "main": "lib/index.js",

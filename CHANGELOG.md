@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.0.1 — 2026-12-18
+
+### Added
+
+- Version & updates card in the web settings page and in the DSH Go native panel.
+- Checks the latest GitHub Release (`Gongkddz/dsh-tavily-search`), shows version, publish date and the full release notes.
+- Download & install: downloads the release tarball to `~/.dsh/tavily-search-updates/`, verifies GitHub's sha256 digest, backs up the profile metadata and installs via the profile's pnpm. Asks for a DSH restart and remembers the pending restart state.
+- Update check is cached for 5 minutes in the host; failures (offline, rate limit, missing digest/profile/pnpm) are reported without affecting search.
+
+
 ## 1.0.0 — 2026-12-18
 
 First release of the independent Tavily-only fork.
