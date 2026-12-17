@@ -4,6 +4,8 @@
 
 > This is an independent derivative of [DSH Free Search](https://github.com/DDDMUC/dsh-free-search) by DDDMUC and contributors. It keeps the MIT license and attribution (see [NOTICE](NOTICE)). It is not the upstream project, does not sync with it, and does not send changes back. For the full multi-engine plugin use the upstream repository.
 
+> Screenshots use synthetic demo data (fake key tails and fake quota); they contain no real account information.
+
 ## What it does
 
 - **Tavily only** — Search, Extract, Crawl, Map, Research and Usage. No Bing / DuckDuckGo / Exa / Firecrawl / Parallel / Baidu / Kimi / etc.

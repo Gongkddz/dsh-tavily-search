@@ -5,7 +5,7 @@
 ## 安装包
 
 - `dsh-tavily-search-1.0.0.tgz`（下方 Assets）
-- SHA-256：`2459f2913e5cef75a98af5599beecc5e75544c6d0f2f0e6f59aa1781d73629aa`
+- SHA-256：`3e049516da05b50ac3fe7a8f7d17b2224ffbc393fedcfc253c836e6e55d04cfd`
 
 ## 安装
 

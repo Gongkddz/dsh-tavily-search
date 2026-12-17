@@ -10,6 +10,8 @@
   <img src="docs/screenshots/mobile-settings.png" width="300" alt="手机端 · 设置卡片">
 </p>
 
+> 截图使用合成演示数据（假 Key 末四位与假额度），不含任何真实账户信息。
+
 ## 它解决什么
 
 旧版 DSH Free Search 支持四十多个供应商，设置页要同时照看引擎、回退链、语言池、抓取层、扩展引擎……对“只用 Tavily”的人来说太满了；在手机上输入 Key 之后也看不到现在到底有几把 Key、各自还剩多少、也没有地方删。
