@@ -1,0 +1,25 @@
+# dsh-tavily-search — the Tavily-only fork of DSH Free Search.
+# Registers the `tavily` search provider and the `tavily` fetch provider, then
+# points DSH's web.searchProvider / web.fetchProvider at them when they are still
+# on the factory defaults. Other providers are left alone: pick "Tavily" in
+# DSH's Web Search settings if you switch away later.
+#
+# Settings used by the plugin are stored under this entry id (`web-search-tavily`)
+# and edited from the plugin's own settings page (sidebar "Tavily 搜索" or
+# Plugins → dsh-tavily-search). API keys are kept in the DSH credential store,
+# never in this file.
+- insert:
+    - id: web-search-tavily
+      name: dsh-tavily-search
+      config:
+        advancedSearch: false
+        maxResults: 5
+        includeAnswer: false
+        includeRawContent: false
+        extractDepth: basic
+        tavilyExtract: true
+        fetchFallback: true
+        browserFallback: true
+        researchEnabled: false
+        researchModel: auto
+        keylessFallback: true

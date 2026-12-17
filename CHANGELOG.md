@@ -1,0 +1,27 @@
+# Changelog
+
+## 1.0.0 — 2026-12-18
+
+First release of the independent Tavily-only fork.
+
+### Added / changed
+
+- `tavily` search provider takes over DSH `web_search`; Basic by default (1 credit), Advanced toggle (2 credits, default results 5 → 10).
+- `tavily` fetch provider takes over DSH `web_fetch`: Tavily Extract first, then local direct HTTP + HTML extraction (including the WeChat hidden-content fix) and a headless system browser fallback.
+- Extra Tavily tools: `tavily_search`, `tavily_extract`, `tavily_crawl`, `tavily_map`, `tavily_research` (off by default), `tavily_usage`.
+- Multi-key store in the DSH credential center (`TAVILY_API_KEY`, newline separated) with read-only `/usage` verification on add, duplicate rejection, delete by fingerprint, round-robin rotation, key-level cooldown on 401/403/432/429/network failures, and keyless fallback for search/extract.
+- Per-key and total monthly credit cards from Tavily `GET /usage`; server-side caching/throttling, no background polling.
+- New card-based web settings page, mobile-first with 44px+ targets, 16px inputs, safe areas and a sticky save bar.
+- Native DSH Go panel (`Tavily 搜索`) and composer strip (`Tavily <n> Key · <remaining>`), validated against the DSH Go plugin-kit.
+- Removed every non-Tavily provider, language pool, external engine, MCP server, academic/vertical/weather tools and updater from the previous fork work.
+
+### Attribution
+
+Derived from DSH Free Search (https://github.com/DDDMUC/dsh-free-search, MIT) and the author's earlier fork work; see `NOTICE`.
+
+### Verified
+
+- 29 offline tests (core, fake-DSH integration, React render) pass.
+- Real DSH 0.3.0-rc.3 web boot in an isolated `tavily-test` profile writes `web.searchProvider=tavily` and `web.fetchProvider=tavily`; settings bridge returns 3 keys / 1,917 of 3,000 credits.
+- Live Tavily smoke: 3 search results (1 credit) with failover from an exhausted key to a ready key, Extract success, local direct fallback success.
+- Real-device DSH Go not yet tested; native manifest/views validated with plugin-kit.

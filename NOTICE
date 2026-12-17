@@ -1,0 +1,38 @@
+dsh-tavily-search
+=================
+
+This project is an independent derivative of DSH Free Search ("dsh-free-search"):
+
+  Upstream: https://github.com/DDDMUC/dsh-free-search
+  Author / maintainer: DDDMUC and dsh-free-search contributors
+  License: MIT (see LICENSE)
+
+It began as a personal fork of the upstream project. The design of the search
+and fetch providers, the key-cooldown model, the Tavily usage snapshots and the
+local fetch chain (including the WeChat article fix and the headless-browser
+fallback) comes from that work. Later versions are maintained separately and
+are no longer intended to be merged back into the upstream repository.
+
+Files copied or adapted from dsh-free-search (MIT):
+
+  lib/cooldown.js
+  lib/usage.js
+  lib/fetch_local.js
+  lib/vendor/ssrf.js
+  lib/vendor/proxy.js
+  lib/vendor/proxy_fetch.js
+  lib/vendor/html_extract.js
+  lib/vendor/safe_text.js
+
+Everything else — the Tavily-only provider adapter, key store and rotation,
+operations, tools, settings bridge, web UI, DSH Go native panel, tests and
+documentation — was written for this fork.
+
+DSH Go native-screen protocol reference (documentation only, no code copied):
+
+  https://github.com/ccch1mneyyy/dsh-go (docs/plugins/en, sdk/plugin-kit)
+  The plugin-kit was used locally to validate the manifest and view JSON.
+
+Tavily is a product of its respective owner. This project is not affiliated
+with or endorsed by Tavily or DeepSeek. "DeepSeek Harness", "DSH" and "DSH Go"
+are names of their respective projects.

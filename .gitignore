@@ -1,0 +1,13 @@
+node_modules/
+dist/
+state/
+secrets/
+*.bak-*
+*.log
+.env
+.DS_Store
+Thumbs.db
+
+# Tests and local smoke scripts stay out of the public repo by publishing preference.
+tools/*.test.mjs
+tools/live-check.mjs
