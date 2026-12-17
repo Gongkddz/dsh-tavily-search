@@ -5,7 +5,7 @@
 ## 安装包
 
 - `dsh-tavily-search-1.0.0.tgz`（下方 Assets）
-- SHA-256：`3e049516da05b50ac3fe7a8f7d17b2224ffbc393fedcfc253c836e6e55d04cfd`
+- SHA-256：`ecc179b662f6dbebad86037c3e322606b09ead6aa25607dde22579b5d1094853`
 
 ## 安装
 
@@ -23,7 +23,7 @@ DSH Go（手机本机引擎 / SSH 主机）：
 dsh plugin --profile web add https://github.com/Gongkddz/dsh-tavily-search/releases/download/v1.0.0/dsh-tavily-search-1.0.0.tgz
 ```
 
-启用插件、重启本机引擎后，在 DSH Go 的 All features / Plugins 里打开原生 **Tavily 搜索** 面板；也可以点输入框上方的状态条 `Tavily 3 Key · 1917`。把电脑上的 Key 粘贴到手机的添加框即可（Key 按设备保存）。
+启用插件、重启本机引擎后，在 DSH Go 的 All features / Plugins 里打开原生 **Tavily 搜索** 面板；也可以点输入框上方的状态条 `Tavily 3 Key · 2,580`。把电脑上的 Key 粘贴到手机的添加框即可（Key 按设备保存）。
 
 ## 这一版有什么
 
@@ -42,8 +42,8 @@ dsh plugin --profile web add https://github.com/Gongkddz/dsh-tavily-search/relea
 ## 验证
 
 - 29 项离线测试（核心 / 假 DSH 集成 / React 渲染）通过；17 个运行时 JS 文件语法检查通过。
-- 真实 DSH 0.3.0-rc.3（隔离 profile `tavily-test`）：`web.searchProvider` 与 `web.fetchProvider` 写为 `tavily`；设置页、Key 添加/删除、额度刷新正常；492px 宽度下布局正常。
-- 真实 Tavily 冒烟：3 把 Key、总剩余 1,917 / 3,000；搜索 3 条结果并消耗 1 credit；第 1 把 Key 额度耗尽时自动换到第 2 把成功；Tavily Extract 与本地直连兜底均成功。
+- 真实 DSH 0.3.0-rc.3（隔离测试 profile）：`web.searchProvider` 与 `web.fetchProvider` 写为 `tavily`；设置页、Key 添加/删除、额度刷新正常；492px 宽度下布局正常。
+- 真实 Tavily 冒烟：3 把 Key 及其额度正确读取；搜索 3 条结果并消耗 1 credit；第 1 把 Key 额度耗尽时自动换到第 2 把成功；Tavily Extract 与本地直连兜底均成功。
 - DSH Go 原生 manifest/面板/状态条经官方 plugin-kit 校验可显示（仅有配色自动校正提示）。
 - **尚未在实体 DSH Go 手机上实测**；原生面板的触摸与 WebView 冷启动表现需以真机为准。桌面端本次验证也是通过真实 DSH Web 服务 + 浏览器完成，未重启你正在使用的 DSH Desktop 窗口。
 

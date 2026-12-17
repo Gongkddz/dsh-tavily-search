@@ -111,7 +111,7 @@ DSH Go 是同一套 DSH 引擎的手机客户端，插件与 DSH 网页版通用
    ```
 3. 在 DSH Go 的插件页启用 `dsh-tavily-search`（或确认 profile 的 `dsh.profile.bundles` 含此包名），重启本机引擎/刷新连接。
 4. 打开方式：
-   - **原生面板**：在聊天页的「All features / Plugins」或插件详情里打开 **Tavily 搜索**；也可点输入框上方的状态条 `Tavily 3 Key · 1,917`。面板里可直接粘贴 Key 添加、点一行删除、刷新额度、切换深度搜索/研究开关。
+   - **原生面板**：在聊天页的「All features / Plugins」或插件详情里打开 **Tavily 搜索**；也可点输入框上方的状态条 `Tavily 3 Key · 2,580`。面板里可直接粘贴 Key 添加、点一行删除、刷新额度、切换深度搜索/研究开关。
    - **网页设置页**：侧栏 **Tavily 搜索**，或经原生面板的网页入口/插件配置。DSH Go 会把网页设置页放在 WebView 中，首次打开比原生面板慢，这是 App 的机制，不是插件本身的问题。
 5. 把你电脑上的 Tavily Key 复制粘贴到手机上的添加框里即可。Key 按设备保存，不会自动从电脑同步过来——这是为了不在设备之间传输密钥。
 
@@ -184,7 +184,7 @@ node tools/check-native-view.mjs # DSH Go manifest + 原生视图/数据结构�
 - 核心：端点规范化、Key 校验/增删/去重、432 额度冷却与轮换、只读 `/usage`、Basic→Advanced 结果数、Tavily Extract 优先与本地兜底、SSRF 拒绝、Research 开关。
 - 假 DSH 宿主集成：provider/工具/桥接路由/原生面板注册、默认 provider 接管与不抢占显式选择、桥接鉴权与 Key 不泄漏、原生面板添加/删除 Key。
 - UI 渲染：网页设置页添加 Key、二次确认删除、切换深度搜索并保存、刷新额度、空状态与环境变量只读。
-- 真实冒烟（消耗少量 credits）：3 把 Key 读取、总剩余 1917/3000、搜索 3 条结果（第 1 把耗尽自动换到第 2 把成功）、Tavily Extract 抓取与本地直连兜底。
+- 真实冒烟（消耗少量 credits）：3 把 Key 及其额度正确读取、搜索 3 条结果（第 1 把耗尽自动换到第 2 把成功）、Tavily Extract 抓取与本地直连兜底。
 - 真机验证记录：
   - DSH NEXT 0.3.0-rc.3 / Windows：新建隔离 profile `tavily-test` 安装 tarball，启动真实 DSH web，`web.searchProvider` / `web.fetchProvider` 被写为 `tavily`；设置页在 1256×808 与 390px 设备模拟下渲染正常；DSH Go plugin-kit 校验原生 manifest、面板与状态条可显示，仅有配色自动校正提示。
   - 尚未在实体 DSH Go 手机上执行；原生协议按 DSH Go `main` 分支文档与 plugin-kit 校验，设备上的行为（字体、手势、WebView 冷启动）需以手机实测为准。

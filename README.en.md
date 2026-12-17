@@ -13,7 +13,7 @@
 - **Takes over `web_fetch`** with a strict order: Tavily Extract (Markdown) → the plugin's local direct HTTP + HTML extraction chain (including the WeChat hidden-content fix) → headless system browser. Falls back when Tavily fails, returns empty, or returns less than the configurable threshold (default 100 chars).
 - **Extra tools**: `tavily_search` (full parameters), `tavily_extract` (up to 20 URLs), `tavily_crawl`, `tavily_map`, `tavily_research` (off by default; dynamic pricing, mini from 4 credits and pro from 15), `tavily_usage` (read-only `/usage`, no search credits).
 - **Real key management**: total remaining/limit card, per-key remaining/limit/used/plan/state, add (verified through read-only `/usage`, deduplicated), delete (with inline confirmation on the web page), automatic cooldown + next-key rotation on 401/403/432/429/network failures. Keys are stored in the DSH credential store (`TAVILY_API_KEY`, newline separated) and only the last four characters / a fingerprint ever reach the browser.
-- **Mobile and DSH Go**: a single card page with 44px touch targets, 16px inputs, safe-area padding and a sticky save bar. On DSH Go with a reachable bridge, a native panel (`Tavily 搜索`) and a composer strip (`Tavily 3 Key · 1917`) are added. Native forms follow DSH Go's no-password-field rule; the web page uses a password field with show/hide.
+- **Mobile and DSH Go**: a single card page with 44px touch targets, 16px inputs, safe-area padding and a sticky save bar. On DSH Go with a reachable bridge, a native panel (`Tavily 搜索`) and a composer strip (`Tavily 3 Key · 2,580`) are added. Native forms follow DSH Go's no-password-field rule; the web page uses a password field with show/hide.
 - **Zero third-party fetchers**: the local fallback only performs direct HTTP(S) (with per-hop SSRF checks), HTML extraction and a local headless browser. No Exa / Firecrawl / Parallel / DeepSeek tiers exist in this fork.
 
 ## Install
@@ -62,7 +62,7 @@ node tools/check-syntax.mjs
 node tools/check-native-view.mjs   # uses DSH Go plugin-kit when DSH_GO_PLUGIN_KIT is set
 ```
 
-Per this repository's publishing preference, test scripts and the live smoke script stay local and are not part of the public repository. Before release, 29 offline tests were run locally (core, fake-DSH integration, React render tests) plus a live smoke check that spends a few real credits and prints only counts/lengths/statuses. Verified locally with three keys: 1,917 / 3,000 credits, 3 search results with automatic failover from an exhausted key to a ready key, Tavily Extract success and the local direct fallback. Real-device DSH Go testing has not been performed yet; the native manifest and views were validated with the official DSH Go plugin-kit (only automatic colour-contrast adjustments were suggested).
+Per this repository's publishing preference, test scripts and the live smoke script stay local and are not part of the public repository. Before release, 29 offline tests were run locally (core, fake-DSH integration, React render tests) plus a live smoke check that spends a few real credits and prints only counts/lengths/statuses. Verified locally with three keys: per-key allowances and the total were returned, 3 search results with automatic failover from an exhausted key to a ready key, Tavily Extract success and the local direct fallback. Real-device DSH Go testing has not been performed yet; the native manifest and views were validated with the official DSH Go plugin-kit (only automatic colour-contrast adjustments were suggested).
 
 ## Credits
 

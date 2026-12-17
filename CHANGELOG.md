@@ -22,6 +22,6 @@ Derived from DSH Free Search (https://github.com/DDDMUC/dsh-free-search, MIT) an
 ### Verified
 
 - 29 offline tests (core, fake-DSH integration, React render) pass.
-- Real DSH 0.3.0-rc.3 web boot in an isolated `tavily-test` profile writes `web.searchProvider=tavily` and `web.fetchProvider=tavily`; settings bridge returns 3 keys / 1,917 of 3,000 credits.
+- Real DSH 0.3.0-rc.3 web boot in an isolated test profile writes `web.searchProvider=tavily` and `web.fetchProvider=tavily`; settings bridge returns the three configured keys and their monthly allowances.
 - Live Tavily smoke: 3 search results (1 credit) with failover from an exhausted key to a ready key, Extract success, local direct fallback success.
 - Real-device DSH Go not yet tested; native manifest/views validated with plugin-kit.
