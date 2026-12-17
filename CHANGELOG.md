@@ -8,6 +8,7 @@
 - Checks the latest GitHub Release (`Gongkddz/dsh-tavily-search`), shows version, publish date and the full release notes.
 - Download & install: downloads the release tarball to `~/.dsh/tavily-search-updates/`, verifies GitHub's sha256 digest, backs up the profile metadata and installs via the profile's pnpm. Asks for a DSH restart and remembers the pending restart state.
 - Update check is cached for 5 minutes in the host; failures (offline, rate limit, missing digest/profile/pnpm) are reported without affecting search.
+- Linked development installs (`link:`) are refused explicitly instead of reporting a false success.
 
 
 ## 1.0.0 — 2026-12-18

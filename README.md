@@ -89,6 +89,7 @@
 - DSH Go 原生面板底部同样有「检查更新」「下载并安装」和更新说明摘要。
 - 更新源固定为本仓库的 GitHub Releases，不会从同名 npm 包或其他仓库拉取；检查结果在宿主内缓存 5 分钟。
 - 需要当前 DSH 进程能访问 GitHub API 与 Release 资产（会走「高级设置」里的代理）；需要可用的 pnpm（DSH 受管运行时或 PATH 上）。无法确定当前 profile、pnpm 不可用或 Release 资产缺少 sha256 摘要时会给出原因；已下载并校验的包会留在缓存目录，便于手动安装。
+- 如果当前 profile 是用 `link:` 指到本地源码目录的开发模式，界面更新会明确拒绝（不会误报成功）；请改用 Release 安装包，或到源码目录 `git pull` 后重启。
 - 小提示：更新检查本身不消耗 Tavily credits；只有真正安装后才改变插件版本。首次安装 v1.0.1 之后，后续版本就可以直接在界面里升级。
 
 ## 安装
@@ -191,7 +192,7 @@ node tools/check-syntax.mjs      # 所有 lib/*.js 语法检查
 node tools/check-native-view.mjs # DSH Go manifest + 原生视图/数据结构；有 plugin-kit 时自动调用官方校验
 ```
 
-按仓库发布偏好，测试脚本与真实冒烟脚本只保留在本地，不进入公开仓库。本次发布前已在本地跑过 42 项离线测试，覆盖：
+按仓库发布偏好，测试脚本与真实冒烟脚本只保留在本地，不进入公开仓库。本次发布前已在本地跑过 43 项离线测试，覆盖：
 
 - 核心：端点规范化、Key 校验/增删/去重、432 额度冷却与轮换、只读 `/usage`、Basic→Advanced 结果数、Tavily Extract 优先与本地兜底、SSRF 拒绝、Research 开关。
 - 假 DSH 宿主集成：provider/工具/桥接路由/原生面板注册、默认 provider 接管与不抢占显式选择、桥接鉴权与 Key 不泄漏、原生面板添加/删除 Key。
