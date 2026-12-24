@@ -1,5 +1,18 @@
 # Changelog
 
+## 1.2.0 — 2026-12-24
+
+### Added
+
+- Multi-key load balancing is now an explicit, visible switch instead of an invisible behavior change. `keyLoadBalancing` defaults to `true` and can be turned off by the user.
+- The web settings page shows “多 Key 负载均衡” as a switch (on by default); the strategy selector (round-robin / random) only appears while load balancing is on.
+- The DSH Go native panel now exposes the same load-balancing switch and strategy selector in its settings form, saved through the same whitelisted config path.
+- Turning load balancing off keeps quota/failure cooldown and failover, but always prefers the first usable key (in configured order) instead of spreading requests across the pool.
+
+### Verified
+
+- 47 offline tests pass, covering the default-on switch in the web UI, the native panel setting round trip, and the off-behavior (fixed first usable key, failover on 432 still works).
+
 ## 1.1.0 — 2026-12-24
 
 ### Added

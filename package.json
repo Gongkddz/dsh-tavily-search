@@ -1,7 +1,7 @@
 {
   "name": "dsh-tavily-search",
-  "version": "1.1.0",
-  "description": "Tavily-only search and web fetch for DeepSeek Harness (DSH / DSH Go): takes over web_search and web_fetch, adds Tavily extract / crawl / map / research tools, multi-key load balancing (round-robin or random) with quota-aware cooldown, per-key and total credit cards, and a mobile-first settings UI with a native DSH Go panel.",
+  "version": "1.2.0",
+  "description": "Tavily-only search and web fetch for DeepSeek Harness (DSH / DSH Go): takes over web_search and web_fetch, adds Tavily extract / crawl / map / research tools, default-on multi-key load balancing switch (round-robin or random) in both web and native DSH Go settings with quota-aware cooldown, per-key and total credit cards, and a mobile-first settings UI with a native DSH Go panel.",
   "type": "module",
   "main": "lib/index.js",
   "exports": {
