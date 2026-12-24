@@ -1,5 +1,18 @@
 # Changelog
 
+## 1.1.0 — 2026-12-24
+
+### Added
+
+- Multi-key pool load balancing with a configurable `keyStrategy`: `round-robin` (default, sequential rotation) or `random`. Switch it in the web settings page under “多 Key 负载均衡”.
+- Concurrent requests are balanced by least in-flight requests: each request reserves a key as soon as it starts and releases it when it finishes, so three simultaneous searches spread across three idle keys instead of landing on the same one.
+- Cooling keys (quota exhausted, rate-limited, invalid or repeatedly failing) are skipped; a key-level failure cools that key and retries the next usable key within the same request. `Retry-After` and quota reset hints continue to be honoured.
+- New tests cover sequential rotation, concurrent reservation and release, random strategy and unknown-strategy fallback.
+
+### Notes
+
+- Tavily applies rate limits per account/organization. Keys in the same organization share that limit, so rotating them cannot exceed it; load balancing helps when keys belong to different accounts or environments.
+
 ## 1.0.1 — 2026-12-18
 
 ### Added

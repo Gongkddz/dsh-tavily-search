@@ -22,7 +22,7 @@
 
 1. **只用 Tavily**：搜索、提取、爬取、站点地图、深度研究全部只走 Tavily，不再有 Bing / DuckDuckGo / Exa / Firecrawl / Parallel / 百度 / Kimi 等供应商。
 2. **完整用上 Tavily 的能力**：除了接管 `web_search` 与 `web_fetch`，还提供 `tavily_search`、`tavily_extract`、`tavily_crawl`、`tavily_map`、`tavily_research`、`tavily_usage`。
-3. **真正可管理的多 Key**：一个卡片看总计剩余；逐把 Key 看剩余/上限/已用/状态；随时添加（只读 `/usage` 验证、不消耗搜索额度）或删除；额度耗尽自动冷却并换下一把。
+3. **真正可管理的多 Key**：一个卡片看总计剩余；逐把 Key 看剩余/上限/已用/状态；随时添加（只读 `/usage` 验证、不消耗搜索额度）或删除；多把 Key 自动负载均衡（顺序轮询或随机），额度耗尽或限流时自动冷却并换下一把。
 4. **手机上好看、好用**：卡片式单页界面，所有操作 44px 以上点按区、输入框 16px 不触发 iOS 缩放、适配安全区；DSH Go 里还额外提供**原生面板 + 输入框上方状态条**。
 
 ## 功能
@@ -70,7 +70,10 @@
 - 存储位置：DSH 凭据中心（`~/.dsh/.credentials.yaml` 的 `TAVILY_API_KEY`，多把 Key 用换行分隔）。如果宿主没有凭据服务，则退回私有状态文件 `~/.dsh/tavily-search-keys.json`（0600）。环境变量 `TAVILY_API_KEY` 作为只读后备。
 - 添加：先格式校验 → 调 `GET /usage` 验证（不花搜索 credits）→ 去重 → 追加存储 → 立即刷新列表。401/403、网络失败会直接告诉你原因，不写入坏 Key。
 - 删除：按指纹删除指定 Key，立即重写存储并刷新列表。网页端有“确认删除？删除 / 取消”的二次确认；DSH Go 原生面板为点行删除（当前版本无二次确认）。
-- 轮换：按可用 Key 轮询；遇到 401/403、432、429、网络/5xx 等 key 级失败时**冷却这一把**并在同一请求里换下一把；成功即清除它的冷却。冷却持久化到 `~/.dsh/tavily-search-cooldowns.json`。
+- 负载均衡：多把 Key 可用时自动分摊请求，可在网页设置页的「多 Key 负载均衡」里选择**顺序轮询**（默认，依次轮流，最均匀）或**随机选择**（每次从当前最空闲的可用 Key 中随机挑一把）。顺序轮询会在成功一次后前进到下一把；新进程从第一把可用 Key 开始。
+- 并发分配：每次请求开始时同步“占位”当前并发最少的 Key，结束后释放；三把 Key 同时发起三趟搜索会分到三把不同的 Key，不会都挤在同一把上。被冷却的 Key 不参与分配。
+- 失败切换：遇到 401/403、432、429、网络/5xx 等 key 级失败时**冷却这一把**并在同一请求里立即换下一把可用 Key；成功即清除它的冷却。429 优先遵守响应头 `Retry-After`（否则冷却 60 秒）；432 优先遵守重置时间提示（否则冷却 45 分钟）。冷却持久化到 `~/.dsh/tavily-search-cooldowns.json`。
+- 注意：Tavily 的速率限制按账号/组织计算。同一组织下的多把 Key 共享每分钟上限，轮换不能突破它；把不同账号或不同环境（Development / Production）的 Key 放进池里才会叠加额度。遇到所有 Key 都冷却时，插件会提示稍后重试或更换 Key。
 - 界面和桥接响应只返回 Key 序号、末四位提示与验证/冷却状态，从不返回完整 Key。
 
 ### 额度卡片
@@ -99,7 +102,7 @@
 从 [Releases](https://github.com/Gongkddz/dsh-tavily-search/releases) 下载 `dsh-tavily-search-<version>.tgz`，然后：
 
 ```bash
-dsh plugin --profile desktop add /absolute/path/to/dsh-tavily-search-1.0.1.tgz
+dsh plugin --profile desktop add /absolute/path/to/dsh-tavily-search-1.1.0.tgz
 # 也可以在插件管理里安装本地包 / 启用 dsh-tavily-search
 ```
 
@@ -108,7 +111,7 @@ dsh plugin --profile desktop add /absolute/path/to/dsh-tavily-search-1.0.1.tgz
 也可以尝试 GitHub 简写（需 DSH 支持）：
 
 ```bash
-dsh plugin --profile desktop add github:Gongkddz/dsh-tavily-search#v1.0.1
+dsh plugin --profile desktop add github:Gongkddz/dsh-tavily-search#v1.1.0
 ```
 
 ### DSH Go（手机本机引擎 / SSH 主机）
@@ -118,9 +121,9 @@ DSH Go 是同一套 DSH 引擎的手机客户端，插件与 DSH 网页版通用
 1. 在手机上打开 DSH Go 的终端（本机引擎）或连到电脑的 SSH；确认当前使用的 profile（DSH Go 本机通常用 `web`，桌面是 `desktop`）。
 2. 安装本插件（以下任选其一）：
    ```bash
-   dsh plugin --profile web add https://github.com/Gongkddz/dsh-tavily-search/releases/download/v1.0.1/dsh-tavily-search-1.0.1.tgz
+   dsh plugin --profile web add https://github.com/Gongkddz/dsh-tavily-search/releases/download/v1.1.0/dsh-tavily-search-1.1.0.tgz
    # 或已把包放到手机/主机某个目录时：
-   dsh plugin --profile web add /path/to/dsh-tavily-search-1.0.1.tgz
+   dsh plugin --profile web add /path/to/dsh-tavily-search-1.1.0.tgz
    ```
 3. 在 DSH Go 的插件页启用 `dsh-tavily-search`（或确认 profile 的 `dsh.profile.bundles` 含此包名），重启本机引擎/刷新连接。
 4. 打开方式：
@@ -138,7 +141,7 @@ DSH Go 是同一套 DSH 引擎的手机客户端，插件与 DSH 网页版通用
 
 - **总览卡片**：总剩余、Key 数、可用数、冷却/耗尽数、进度条、更新时间、刷新按钮。
 - **Key 管理**：密码输入框（可显示/隐藏）→「添加并验证」→ 成功后输入框清空，新 Key 立即出现在列表；每行显示剩余/上限/已用/套餐/冷却时间，支持二次确认删除。
-- **搜索设置**：深度搜索 Advanced、附带 AI 摘要、每次结果数（3/5/8/10/15/20）。
+- **搜索设置**：多 Key 负载均衡策略（顺序轮询 / 随机选择）、深度搜索 Advanced、附带 AI 摘要、每次结果数（3/5/8/10/15/20）。
 - **网页获取**：Tavily 提取深度 Basic / Advanced、优先 Tavily Extract、本地抓取兜底。
 - **深度研究**：启用开关、默认模型（auto/mini/pro）与费用提示。
 - **高级设置**折叠收纳：Tavily 内容过少阈值、默认结果数、免 Key 匿名兜底、无头浏览器兜底、附带原文、代理地址、Tavily 兼容 API 地址、浏览器路径。
@@ -161,6 +164,7 @@ DSH Go 是同一套 DSH 引擎的手机客户端，插件与 DSH 网页版通用
 | `researchEnabled` | `false` | 是否允许 `tavily_research` |
 | `researchModel` | `auto` | 深度研究默认模型：`auto` / `mini` / `pro` |
 | `keylessFallback` | `true` | 无可用 Key 时允许 Tavily 免 Key 匿名额度（仅 search/extract） |
+| `keyStrategy` | `round-robin` | 多 Key 负载均衡策略：`round-robin`（顺序轮询，默认）或 `random`（随机） |
 | `allowFakeIpCidrs` | `["198.18.0.0/15"]` | 本地抓取 DNS 允许的 fake-IP 网段（Clash/mihomo 等透明代理） |
 | `proxy` | `""` | Tavily API 与本地抓取的代理；留空跟随环境变量 |
 | `tavilyBaseUrl` | `""` | 自建/兼容网关地址；留空用官方 `https://api.tavily.com` |
@@ -192,9 +196,9 @@ node tools/check-syntax.mjs      # 所有 lib/*.js 语法检查
 node tools/check-native-view.mjs # DSH Go manifest + 原生视图/数据结构；有 plugin-kit 时自动调用官方校验
 ```
 
-按仓库发布偏好，测试脚本与真实冒烟脚本只保留在本地，不进入公开仓库。本次发布前已在本地跑过 43 项离线测试，覆盖：
+按仓库发布偏好，测试脚本与真实冒烟脚本只保留在本地，不进入公开仓库。v1.1.0 发布前已在本地跑过 46 项离线测试，覆盖：
 
-- 核心：端点规范化、Key 校验/增删/去重、432 额度冷却与轮换、只读 `/usage`、Basic→Advanced 结果数、Tavily Extract 优先与本地兜底、SSRF 拒绝、Research 开关。
+- 核心：端点规范化、Key 校验/增删/去重、432 额度冷却与轮换、多 Key 负载均衡（顺序轮询、并发占位分散、随机策略、未知策略回退）、只读 `/usage`、Basic→Advanced 结果数、Tavily Extract 优先与本地兜底、SSRF 拒绝、Research 开关。
 - 假 DSH 宿主集成：provider/工具/桥接路由/原生面板注册、默认 provider 接管与不抢占显式选择、桥接鉴权与 Key 不泄漏、原生面板添加/删除 Key。
 - UI 渲染：网页设置页添加 Key、二次确认删除、切换深度搜索并保存、刷新额度、空状态与环境变量只读。
 - 更新模块：版本比较（含预发布）、GitHub Release 解析与错误分类、资产来源/文件名/sha256 校验、下载缓存、profile 探测、pnpm 调用、安装备份与版本回读、更新卡片检查/安装/重启提示。
@@ -209,7 +213,7 @@ node tools/check-native-view.mjs # DSH Go manifest + 原生视图/数据结构�
 lib/
   index.js          宿主入口：Config、provider 注册与接管、工具、桥接、DSH Go 挂载
   tavily.js         Tavily REST 客户端、错误分类、Key 格式校验
-  keys.js           Key 存储（凭据中心/状态文件）、轮换、冷却、添加/删除
+  keys.js           Key 存储（凭据中心/状态文件）、负载均衡（顺序轮询/随机）、冷却、添加/删除
   operations.js     搜索/提取/抓取/地图/研究/额度/兜底逻辑
   tools.js          6 个额外 Tavily 工具
   usage.js          官方 /usage 只读快照与缓存（来自 DSH Free Search）
