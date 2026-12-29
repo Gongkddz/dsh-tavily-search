@@ -1,5 +1,21 @@
 # Changelog
 
+## 1.3.0 — 2026-12-30
+
+### Compatibility
+
+- Declared support for DSH `0.4.0-rc.2` in both `engines.dsh` and `dsh.engines.dsh`:
+  `>=0.2.1-rc.2 <0.4.0-0 || ^0.4.0-rc.2`. Existing DSH 0.2/0.3 support is unchanged.
+- Added DSH `0.4.0-rc.1` and `0.4.0-rc.2` as compatible releases in the package compatibility map.
+- No runtime search, key, settings, or update behavior changed. DSH's `rc.1 → rc.2` change concerns POSIX file modes only and does not affect this Windows-verified plugin.
+- Updated package version, README install examples, and release notes to `1.3.0`.
+
+### Verified
+
+- Re-ran 47 offline tests after the compatibility and version changes: all pass.
+- Syntax check: 18 JS files pass; built-in native view/data checks pass.
+- Verified against DSH `0.4.0-rc.2` bundle listing with zero incompatibility errors. Real Tavily credits were not spent for this release.
+
 ## 1.2.0 — 2026-12-24
 
 ### Added

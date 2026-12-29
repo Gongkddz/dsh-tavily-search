@@ -32,7 +32,7 @@
 Download the latest `dsh-tavily-search-<version>.tgz` from [Releases](https://github.com/Gongkddz/dsh-tavily-search/releases), then:
 
 ```bash
-dsh plugin --profile desktop add /absolute/path/to/dsh-tavily-search-1.2.0.tgz
+dsh plugin --profile desktop add /absolute/path/to/dsh-tavily-search-1.3.0.tgz
 ```
 
 Make sure the profile's `dsh.profile.bundles` contains `dsh-tavily-search` (enable it in the plugin manager, or edit `~/.dsh/profiles/<profile>/package.json`), then restart DSH.
@@ -42,9 +42,9 @@ Make sure the profile's `dsh.profile.bundles` contains `dsh-tavily-search` (enab
 DSH Go runs the same DSH engine. In the app's terminal:
 
 ```bash
-dsh plugin --profile web add https://github.com/Gongkddz/dsh-tavily-search/releases/download/v1.2.0/dsh-tavily-search-1.2.0.tgz
+dsh plugin --profile web add https://github.com/Gongkddz/dsh-tavily-search/releases/download/v1.3.0/dsh-tavily-search-1.3.0.tgz
 # or a local file:
-dsh plugin --profile web add /path/to/dsh-tavily-search-1.2.0.tgz
+dsh plugin --profile web add /path/to/dsh-tavily-search-1.3.0.tgz
 ```
 
 Enable `dsh-tavily-search` in the plugin page (or add it to `dsh.profile.bundles`) and restart the local engine. Open the native **Tavily 搜索** panel from All features / Plugins or tap the strip above the composer. The sidebar **Tavily 搜索** entry opens the web settings page (a WebView in DSH Go; the first opening is slower than the native panel). Keys are stored per device; paste them into the phone's add field.
@@ -71,7 +71,7 @@ node tools/check-syntax.mjs
 node tools/check-native-view.mjs   # uses DSH Go plugin-kit when DSH_GO_PLUGIN_KIT is set
 ```
 
-Per this repository's publishing preference, test scripts and the live smoke script stay local and are not part of the public repository. Before v1.2.0, 47 offline tests were run locally (core, fake-DSH integration, React render tests), including the default-on load-balancing switch in the web UI, the native panel setting round trip, and the off-behavior (fixed first usable key with failover on 432). The live smoke check was last run for v1.0.1 and spends a few real credits; it was not rerun for v1.2.0. Earlier verified checks included three keys' allowances and totals, automatic failover from an exhausted key to a ready key, Tavily Extract and local fallback. Real-device DSH Go testing has not been performed yet; the native manifest and views were validated with the official DSH Go plugin-kit (only automatic colour-contrast adjustments were suggested).
+Per this repository's publishing preference, test scripts and the live smoke script stay local and are not part of the public repository. Before v1.3.0, all 47 offline tests were rerun locally after the DSH `0.4.0-rc.2` compatibility declaration and version update (core, fake-DSH integration, React render tests), including the default-on load-balancing switch in the web UI, the native panel setting round trip, and the off-behavior (fixed first usable key with failover on 432). The runtime behavior is unchanged from v1.2.0. The live smoke check was last run for v1.0.1 and spends a few real credits; it was not rerun for v1.3.0. Earlier verified checks included three keys' allowances and totals, automatic failover from an exhausted key to a ready key, Tavily Extract and local fallback. Real-device DSH Go testing has not been performed yet; the native manifest and views were validated with the official DSH Go plugin-kit (only automatic colour-contrast adjustments were suggested).
 
 ## Credits
 

@@ -103,7 +103,7 @@
 从 [Releases](https://github.com/Gongkddz/dsh-tavily-search/releases) 下载 `dsh-tavily-search-<version>.tgz`，然后：
 
 ```bash
-dsh plugin --profile desktop add /absolute/path/to/dsh-tavily-search-1.2.0.tgz
+dsh plugin --profile desktop add /absolute/path/to/dsh-tavily-search-1.3.0.tgz
 # 也可以在插件管理里安装本地包 / 启用 dsh-tavily-search
 ```
 
@@ -112,7 +112,7 @@ dsh plugin --profile desktop add /absolute/path/to/dsh-tavily-search-1.2.0.tgz
 也可以尝试 GitHub 简写（需 DSH 支持）：
 
 ```bash
-dsh plugin --profile desktop add github:Gongkddz/dsh-tavily-search#v1.2.0
+dsh plugin --profile desktop add github:Gongkddz/dsh-tavily-search#v1.3.0
 ```
 
 ### DSH Go（手机本机引擎 / SSH 主机）
@@ -122,9 +122,9 @@ DSH Go 是同一套 DSH 引擎的手机客户端，插件与 DSH 网页版通用
 1. 在手机上打开 DSH Go 的终端（本机引擎）或连到电脑的 SSH；确认当前使用的 profile（DSH Go 本机通常用 `web`，桌面是 `desktop`）。
 2. 安装本插件（以下任选其一）：
    ```bash
-   dsh plugin --profile web add https://github.com/Gongkddz/dsh-tavily-search/releases/download/v1.2.0/dsh-tavily-search-1.2.0.tgz
+   dsh plugin --profile web add https://github.com/Gongkddz/dsh-tavily-search/releases/download/v1.3.0/dsh-tavily-search-1.3.0.tgz
    # 或已把包放到手机/主机某个目录时：
-   dsh plugin --profile web add /path/to/dsh-tavily-search-1.2.0.tgz
+   dsh plugin --profile web add /path/to/dsh-tavily-search-1.3.0.tgz
    ```
 3. 在 DSH Go 的插件页启用 `dsh-tavily-search`（或确认 profile 的 `dsh.profile.bundles` 含此包名），重启本机引擎/刷新连接。
 4. 打开方式：
@@ -198,7 +198,7 @@ node tools/check-syntax.mjs      # 所有 lib/*.js 语法检查
 node tools/check-native-view.mjs # DSH Go manifest + 原生视图/数据结构；有 plugin-kit 时自动调用官方校验
 ```
 
-按仓库发布偏好，测试脚本与真实冒烟脚本只保留在本地，不进入公开仓库。v1.2.0 发布前已在本地跑过 47 项离线测试，覆盖：
+按仓库发布偏好，测试脚本与真实冒烟脚本只保留在本地，不进入公开仓库。v1.3.0 发布前已重新跑过 47 项离线测试（本版只调整 DSH 兼容声明与版本信息，全部通过），覆盖：
 
 - 核心：端点规范化、Key 校验/增删/去重、432 额度冷却与轮换、多 Key 负载均衡（顺序轮询、并发占位分散、随机策略、未知策略回退）、负载均衡关闭后固定第一把可用 Key 且失败仍切换、只读 `/usage`、Basic→Advanced 结果数、Tavily Extract 优先与本地兜底、SSRF 拒绝、Research 开关。
 - 假 DSH 宿主集成：provider/工具/桥接路由/原生面板注册、默认 provider 接管与不抢占显式选择、桥接鉴权与 Key 不泄漏、原生面板添加/删除 Key、原生面板保存负载均衡开关与策略。
