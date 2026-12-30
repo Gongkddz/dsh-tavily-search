@@ -1,5 +1,20 @@
 # Changelog
 
+## 1.3.1 — 2026-12-31
+
+### Compatibility
+
+- Changed `engines.dsh` (and the mirrored `dsh.engines.dsh`) to the lower-bound-only range `>=0.2.1-rc.2`. The old `<0.4.0-0` split and `^0.4.0-rc.2` cap are gone, so future DSH releases (including prereleases, which DSH's loader matches with `includePrerelease: true`) pass the version gate without another plugin release.
+- Removed the obsolete static `dsh.compatibility.dshReleases` whitelist. The declared SemVer range is the single source of truth; the plugin will be updated only when a DSH change actually breaks it.
+- No runtime search, key, settings, update, or native-panel behavior changed. The supported floor `0.2.1-rc.2` is unchanged.
+- Updated package version, README install examples, and release notes to `1.3.1`.
+
+### Verified
+
+- Re-ran 47 offline tests after the compatibility and version changes: all pass.
+- Syntax check: 18 JS files pass; built-in native view/data checks pass.
+- SemVer check: `>=0.2.1-rc.2` accepts `0.4.0-rc.2`, `0.4.0`, `0.5.0-rc.1`, and `1.0.0` with `includePrerelease: true`. Real Tavily credits were not spent for this release.
+
 ## 1.3.0 — 2026-12-30
 
 ### Compatibility
